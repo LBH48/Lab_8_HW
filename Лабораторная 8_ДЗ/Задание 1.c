@@ -1,34 +1,24 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <locale.h>
 #include <math.h>
-#include <stdlib.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
-int main()
+int main(void)
 {
-    setlocale(LC_ALL, "rus");
-
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     int n;
-    double x;
-    double sum = 0.0;
-
-    printf("введите натуральное число n: ");
-    scanf("%d", &n);
-
-    printf("введите действительное число x: ");
-    scanf("%lf", &x);
-
-    double stepen = sin(x);
-    double s = sin(x);
-
-    for (int i = 1; i <= n; i++)
-    {
-        sum = sum + stepen;
-        stepen = stepen * s;
+    double x, power = 1, sum = 0;
+    puts("Р’РІРµРґРёС‚Рµ С‡РёСЃР»Рѕ СЃР»Р°РіР°РµРјС‹С… Рё x РІ СЂР°РґРёР°РЅР°С…:");
+    if (scanf("%d%lf", &n, &x) != 2 || n < 1) return 1;
+    double base = sin(x);
+    for (int i = 0; i < n; i++) {
+        power *= base;
+        sum += power;
     }
-
-    printf("сумма равна: %.4lf\n", sum);
-
-    system("pause");
+    printf("РЎСѓРјРјР° = %.6f\n", sum);
     return 0;
 }
